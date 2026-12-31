@@ -190,6 +190,9 @@ class TetSoundEngine {
     this.enabled = true;
     this.noiseBuffer = null;
     this.bgmTimer = null;
+    this.bgmAudio = null;
+    this.bgmActive = false;
+    this.bgmFallback = false;
     this.step = 0;
     this.melody = [
       523.25, 659.25, 783.99, 659.25, 880.0, 1046.5, 880.0, 783.99,
@@ -226,18 +229,61 @@ class TetSoundEngine {
     this.noiseBuffer = buf;
   }
 
+  initBgmAudio() {
+    if (this.bgmAudio) return this.bgmAudio;
+    const a = new Audio('bgm.m4a');
+    a.loop = true;
+    a.preload = 'auto';
+    a.volume = 0.72;
+    a.muted = !this.enabled;
+    a.addEventListener('error', () => {
+      if (!this.bgmFallback) {
+        this.bgmFallback = true;
+        if (this.bgmActive && !this.bgmTimer) {
+          this.tickBGM();
+          this.bgmTimer = setInterval(() => {
+            if (!document.hidden) this.tickBGM();
+          }, 320);
+        }
+      }
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (!this.bgmAudio || this.bgmFallback) return;
+      if (document.hidden) this.bgmAudio.pause();
+      else if (this.bgmActive && this.enabled) this.bgmAudio.play().catch(() => {});
+    });
+    this.bgmAudio = a;
+    return a;
+  }
+
   toggle() {
     this.enabled = !this.enabled;
     this.unlock();
     if (this.master && this.ctx) {
       this.master.gain.setTargetAtTime(this.enabled ? 0.85 : 0, this.ctx.currentTime, 0.08);
     }
+    if (this.bgmAudio) {
+      this.bgmAudio.muted = !this.enabled;
+      if (this.enabled && this.bgmActive && !this.bgmFallback && this.bgmAudio.paused) {
+        this.bgmAudio.play().catch(() => {});
+      }
+    }
     return this.enabled;
   }
 
-  startBGM() {
-    if (this.bgmTimer) return;
+  startBGM(restart = false) {
+    this.bgmActive = true;
     this.unlock();
+    if (!this.bgmFallback) {
+      const a = this.initBgmAudio();
+      a.muted = !this.enabled;
+      if (restart) {
+        try { a.currentTime = 0; } catch {}
+      }
+      if (a.paused) a.play().catch(() => {});
+      return;
+    }
+    if (this.bgmTimer) return;
     this.tickBGM();
     this.bgmTimer = setInterval(() => {
       if (document.hidden) return;
@@ -246,6 +292,11 @@ class TetSoundEngine {
   }
 
   stopBGM() {
+    this.bgmActive = false;
+    if (this.bgmAudio) {
+      this.bgmAudio.pause();
+      try { this.bgmAudio.currentTime = 0; } catch {}
+    }
     if (this.bgmTimer) {
       clearInterval(this.bgmTimer);
       this.bgmTimer = null;
