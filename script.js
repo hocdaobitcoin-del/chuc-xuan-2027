@@ -10,7 +10,7 @@ const CONFIG = {
   senderName: 'Em',
   letterDate: 'Đầu Xuân, 01.01.2027',
   letterSalutation: 'Gửi {name},',
-  letterClosing: 'Em chúc chị một năm mới thật an lành và rực rỡ,',
+  letterClosing: 'Chúc chị năm mới 2027 thật nhiều niềm vui,',
 
   // Gợi ý điều ước ở Tiết mục 3 (Thả đèn trời)
   wishChips: [
@@ -122,13 +122,11 @@ const CONFIG = {
     'Và khép lại hội xuân hôm nay, em có một lá thư chúc Tết nhỏ gửi tặng chị.'
   ],
 
-  // Nội dung lá thư cuối cùng (Tiết mục 7) — thuần lời chúc Tết trân trọng, ấm áp
+  // Nội dung lá thư cuối cùng (Tiết mục 7) — lời chúc Tết ngắn gọn, ấm áp
   letterParagraphs: [
-    'Vậy là một năm nữa lại khép lại, nhường chỗ cho những ngày đầu tiên của năm 2027. Nhân dịp Tết Dương Lịch, em xin phép gửi đến chị vài lời chúc năm mới thật chân thành.',
-    'Bước sang năm mới, em chúc chị thật nhiều sức khỏe, tinh thần lúc nào cũng thoải mái và giữ được thật nhiều năng lượng tích cực cho những ngày sắp tới.',
-    'Chúc cho mọi kế hoạch, công việc và dự định mà chị đang ấp ủ trong năm 2027 đều diễn ra thuận lợi, suôn sẻ và đạt được những kết quả xứng đáng với sự cố gắng của chị.',
-    'Em cũng chúc chị đi đến đâu đều gặp được những người tốt, những câu chuyện vui và thật nhiều cơ hội đẹp. Mong mỗi ngày trôi qua của năm mới đều là một ngày nhẹ nhàng, bình an và trọn vẹn niềm vui.',
-    'Chúc chị một năm mới 2027 An Khang — Vạn Sự Như Ý, luôn rạng rỡ và thật nhiều may mắn!'
+    'Nhân dịp năm mới 2027, em chúc chị luôn thật nhiều sức khỏe, tinh thần thoải mái và ngày nào cũng giữ được thật nhiều năng lượng tích cực.',
+    'Chúc mọi công việc, học tập và kế hoạch chị đặt ra trong năm nay đều thuận lợi, suôn sẻ và đạt được nhiều kết quả thật tốt.',
+    'Chúc chị một năm 2027 bình an, may mắn, vạn sự như ý và có thật nhiều khoảnh khắc vui vẻ bên gia đình, bạn bè!'
   ]
 };
 
